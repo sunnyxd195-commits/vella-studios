@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vella Studios</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #000000;
+    }
+    :root[data-theme="dark"] {
+      --bg: #000000;
+      --text: #ffffff;
+    }
+    body {
+      transition: background 0.2s ease, color 0.2s ease;
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #000000;
+      font-family: Inter, sans-serif;
+      line-height: 1.5;
+    }
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      margin: 0;
+    }
+    .container {
+      width: 88%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 120px 0;
+    }
+    .hero {
+      padding: 160px 0;
+      text-align: left;
+    }
+    .hero h1 {
+      font-size: 72px;
+      letter-spacing: -1px;
+    }
+    .hero p {
+      max-width: 520px;
+      font-size: 20px;
+      margin-top: 28px;
+    }
+    .section-title {
+      font-size: 42px;
+      margin-bottom: 60px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .card {
+      border-top: 1px solid #d4af37;
+      padding-top: 28px;
+    }
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+    .system-step {
+      margin-bottom: 60px;
+    }
+    .portfolio-img {
+      width: 100%;
+      height: 240px;
+      background: #000;
+    }
+    .footer {
+      padding: 80px 0;
+      border-top: 1px solid #000;
+      margin-top: 120px;
+    }
+
+    /* --- MOBILE RESPONSIVE TUNING --- */
+    @media (max-width: 1024px) {
+      .hero h1 { font-size: 58px; }
+      .section-title { font-size: 36px; }
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 100px 0; }
+      .hero h1 { font-size: 46px; }
+      .hero p { font-size: 18px; }
+      .grid-3 { grid-template-columns: 1fr; gap: 50px; }
+      .section-title { font-size: 32px; }
+      .portfolio-img { height: 200px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 36px; }
+      .hero p { font-size: 16px; }
+      .section-title { font-size: 28px; }
+      .container { padding: 80px 0; }
+      .portfolio-img { height: 180px; }
+    }
+      /* --- DARK MODE (Auto based on system preference) --- */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #000000;
+        color: #ffffff;
+      }
+      .card { border-top: 1px solid #d4af37; }
+      .portfolio-img { background: #ffffff; }
+      .footer { border-top: 1px solid #ffffff; }
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <button id="themeToggle" style="position:fixed; top:24px; right:24px; padding:10px 18px; background:#000; color:#fff; border:none; font-family:Inter, sans-serif; cursor:pointer; z-index:10;">Dark Mode</button>
+  <section class="hero container">
+    <h1>VELLA STUDIOS</h1>
+    <p>You record. We run everything. Full-stack YouTube operations for high-output gaming creators.</p>
+  </section>
+
+  <section class="container">
+    <h2 class="section-title">What We Do</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Editing</h3>
+        <p>High-output, fast-turnaround gameplay edits designed for retention and CTR alignment.</p>
+      </div>
+      <div class="card">
+        <h3>Thumbnails</h3>
+        <p>Premium, clean, conversion-optimized thumbnails engineered for foreign audiences.</p>
+      </div>
+      <div class="card">
+        <h3>Channel Ops</h3>
+        <p>Ideas, scheduling, metadata, analytics, and systems — all handled end-to-end.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2 class="section-title">Our System</h2>
+    <div class="system-step">
+      <h3>1 — You Record</h3>
+      <p>Creators focus exclusively on gameplay. No editing, no management, no workload.</p>
+    </div>
+    <div class="system-step">
+      <h3>2 — We Build the Video</h3>
+      <p>Editing, thumbnail, metadata, optimization, packaging — everything handled internally.</p>
+    </div>
+    <div class="system-step">
+      <h3>3 — Upload & Growth</h3>
+      <p>Consistent publishing + analytics-driven iterations create compounding growth.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2 class="section-title">Portfolio</h2>
+    <div class="grid-3">
+      <div class="portfolio-img"></div>
+      <div class="portfolio-img"></div>
+      <div class="portfolio-img"></div>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2 class="section-title">Work With Us</h2>
+    <p style="max-width: 520px; font-size: 20px;">Interested in scaling your channel's output and growth using a fully-managed operations system?</p>
+    <p style="margin-top: 20px;">Email: contact@vellastudios.com</p>
+  </section>
+
+  <footer class="footer container">
+    <p>© 2025 Vella Studios. All rights reserved.</p>
+  </footer>
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const root = document.body;
+    btn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      btn.textContent = next === 'light' ? 'Dark Mode' : 'Light Mode';
+    });
+  </script>
+</body>
+</html>
